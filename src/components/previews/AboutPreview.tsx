@@ -34,7 +34,7 @@ export function AboutPreview() {
                         {/* Profile Image */}
                         <div className="w-full md:w-1/3 relative min-h-[300px] md:min-h-[400px] overflow-hidden group">
                             <BlurImage
-                                src="/ProfilePicture.png"
+                                src="/ProfilePictures.png"
                                 alt="Shawn Ryan Nacario"
                                 fill
                                 className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

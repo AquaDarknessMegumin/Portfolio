@@ -72,7 +72,7 @@ export function About() {
                         {/* Elegant Portrait Frame */}
                         <div className="glass-card relative overflow-hidden p-0 w-full max-w-[380px] lg:max-w-none aspect-[3/4] group shadow-xl border border-foreground/10 rounded-[2rem]">
                             <BlurImage
-                                src="/ProfilePicture.png"
+                                src="/ProfilePictures.png"
                                 alt="Shawn Ryan Nacario"
                                 fill
                                 priority
