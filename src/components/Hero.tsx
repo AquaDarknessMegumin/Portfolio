@@ -8,6 +8,7 @@ import { Magnetic } from "./Magnetic";
 import { TextReveal } from "./TextReveal";
 import { Particles } from "./Particles";
 import { projects } from "@/lib/projects";
+import { TOTAL_SKILLS_COUNT } from "@/components/Skills";
 
 function AnimatedCounter({ value, showPlus = true }: { value: number; showPlus?: boolean }) {
     const ref = useRef<HTMLSpanElement>(null);
@@ -220,7 +221,7 @@ export function Hero() {
                 <div className="container mx-auto max-w-4xl grid grid-cols-3 gap-2 sm:gap-4 pb-8">
                     {[
                         { value: 4, label: "Years", sublabel: "Coding", icon: <Code2 className="text-primary-400 w-4 h-4 sm:w-[22px] sm:h-[22px]" />, showPlus: true },
-                        { value: 16, label: "Technologies", sublabel: "Used", icon: <MonitorSmartphone className="text-primary-400 w-4 h-4 sm:w-[22px] sm:h-[22px]" />, showPlus: true },
+                        { value: TOTAL_SKILLS_COUNT, label: "Technologies", sublabel: "Used", icon: <MonitorSmartphone className="text-primary-400 w-4 h-4 sm:w-[22px] sm:h-[22px]" />, showPlus: true },
                         { value: projects.length, label: "Projects", sublabel: "Built", icon: <FolderKanban className="text-primary-400 w-4 h-4 sm:w-[22px] sm:h-[22px]" />, showPlus: false },
                     ].map((stat, i) => (
                         <div

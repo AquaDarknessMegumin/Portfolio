@@ -120,6 +120,24 @@
   background-clip: text;
 }
 
+@keyframes skills-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-skills-marquee {
+  animation: skills-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.animate-skills-marquee:hover {
+  animation-play-state: paused;
+}
+
 @keyframes gradient-shift {
 
   0%,

@@ -5,6 +5,8 @@ import { BlurImage } from "@/components/BlurImage";
 import { Code2, Layers, Palette, Lightbulb, MapPin, Mail, Phone, Sparkles } from "lucide-react";
 import { ReactNode } from "react";
 
+import { TOTAL_SKILLS_COUNT } from "@/components/Skills";
+
 export function About() {
     const expertise: { num: string; title: string; description: string; icon: ReactNode }[] = [
         {
@@ -97,7 +99,7 @@ export function About() {
                                 <p className="text-[10px] text-foreground/45 uppercase tracking-[0.2em] font-semibold mt-1.5">Years Coding</p>
                             </div>
                             <div className="flex-1 text-center pl-4 flex flex-col justify-center items-center">
-                                <p className="text-4xl md:text-5xl font-serif font-medium text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">16+</p>
+                                <p className="text-4xl md:text-5xl font-serif font-medium text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">{TOTAL_SKILLS_COUNT}+</p>
                                 <p className="text-[10px] text-foreground/45 uppercase tracking-[0.2em] font-semibold mt-1.5">Technologies</p>
                             </div>
                         </div>
