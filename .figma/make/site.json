@@ -1,0 +1,10 @@
+{
+  "description": "A full-screen portfolio landing page that showcases a creative professional’s work and services with a bold, immersive design.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
