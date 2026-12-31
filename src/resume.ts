@@ -10,11 +10,14 @@ export const profile = {
 }
 
 export type Project = {
+  slug: string
   name: string
   featured: boolean
   category: string
   stack: string
-  artwork: 'check-in' | 'fitness' | 'booking'
+  /** Page colour and text colour while this project is on screen. */
+  color: string
+  ink: string
   highlight: string
   contributions: string[]
   screenshots?: { src: string; alt: string }[]
@@ -24,11 +27,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'g-events',
     name: 'G-Events',
     featured: true,
     category: 'Event Coordination Platform',
     stack: 'Next.js, React, TypeScript, Tailwind CSS, Supabase',
-    artwork: 'check-in',
+    color: 'var(--color-flame)',
+    ink: 'var(--color-bark)',
     highlight: 'A modern event planning and coordination web application designed to simplify booking, organizing, and managing events seamlessly.',
     contributions: [
       'Collaborated on an event platform with dynamic registration forms, TipTap rich-text editing, venue maps, and automated emails.',
@@ -36,16 +41,18 @@ export const projects: Project[] = [
       'Contributed to analytics with Recharts and CSV, PDF, and Excel exports. Supported quality checks with Vitest, Cloudflare Turnstile, and Semgrep.',
     ],
     screenshots: [
-      { src: `${import.meta.env.BASE_URL}g-events.png`, alt: 'G-Events event registration and QR check-in interface' },
+      { src: `${import.meta.env.BASE_URL}g-events.webp`, alt: 'G-Events event registration and QR check-in interface' },
     ],
     demoUrl: 'https://g-events-phi.vercel.app/login?next=%2Fdashboard',
   },
   {
+    slug: 'g-fitness',
     name: 'G-Fitness',
     featured: true,
     category: 'Gym & Fitness Mobile App',
     stack: 'React Native, Expo, TypeScript, Supabase',
-    artwork: 'fitness',
+    color: 'var(--color-sun)',
+    ink: 'var(--color-bark)',
     highlight: 'A comprehensive workout and fitness tracking mobile application built with React Native and Expo. It features exercise logging, history tracking with an interactive calendar, and personalized progress dashboard.',
     contributions: [
       'Collaborated on a mobile fitness app built with React Native and Expo, using React Navigation and React Context.',
@@ -53,16 +60,18 @@ export const projects: Project[] = [
       'Built weekly charts for duration, volume, and calories, and integrated Supabase and AsyncStorage for sessions, profiles, and workout history.',
     ],
     screenshots: [
-      { src: `${import.meta.env.BASE_URL}g-fitness-android.png`, alt: 'G-Fitness Android fitness tracking app interface' },
+      { src: `${import.meta.env.BASE_URL}g-fitness-android.webp`, alt: 'G-Fitness Android fitness tracking app interface' },
     ],
     repositoryUrl: 'https://github.com/AquaDarknessMegumin/Gym-Mobile-App',
   },
   {
+    slug: 'dentease',
     name: 'DentEase',
     featured: true,
     category: 'Dental Booking App',
     stack: 'React, Vite, Material UI, Node.js, Express.js, MySQL',
-    artwork: 'booking',
+    color: 'var(--color-mist)',
+    ink: 'var(--color-canopy)',
     highlight: 'A dental appointment booking application that streamlines the process of scheduling and managing dental visits. Built as a final project for Application Development.',
     contributions: [
       'Collaborated on a dental appointment web app using Material UI and Yup form validation.',
@@ -70,24 +79,26 @@ export const projects: Project[] = [
       'Built patient booking and profile views, plus an admin workflow for managing appointment statuses.',
     ],
     screenshots: [
-      { src: `${import.meta.env.BASE_URL}dentease.png`, alt: 'DentEase dental appointment booking interface' },
+      { src: `${import.meta.env.BASE_URL}dentease.webp`, alt: 'DentEase dental appointment booking interface' },
     ],
     repositoryUrl: 'https://github.com/AquaDarknessMegumin/AppDev_FinalProj_Dentease',
   },
   {
+    slug: 'portfolio-site',
     name: 'Portfolio site',
     featured: false,
     category: 'Creative Personal Portfolio',
-    stack: 'React, TypeScript, Tailwind CSS, Vite',
-    artwork: 'check-in',
+    stack: 'React, TypeScript, Tailwind CSS, Vite, GSAP, WebGL',
+    color: 'var(--color-sky)',
+    ink: 'var(--color-canopy)',
     highlight: 'A premium personal portfolio website showcasing software engineering craft, clean design, and smooth animations. Optimized for fast rendering and fluid navigation.',
     contributions: [
-      'Designed and built a multi-page portfolio with persistent navigation, smooth sliding indicators, and view transitions.',
-      'Created custom inline SVG skill logos and hover-preview certificate cards linked to verified Credly badges.',
-      'Implemented scroll-reveal animations and responsive layouts across desktop and mobile viewports.',
+      'Designed and built a scroll-led portfolio around one idea: a talisay leaf that falls through every section.',
+      'Created custom inline SVG skill logos and hover-preview certificates linked to verified Credly badges.',
+      'Implemented WebGL leaves, scroll-driven transitions, and responsive layouts with a reduced-motion version.',
     ],
     screenshots: [
-      { src: `${import.meta.env.BASE_URL}portfolio.jpg`, alt: 'Creative Personal Portfolio homepage screenshot' },
+      { src: `${import.meta.env.BASE_URL}portfolio.webp`, alt: 'Creative Personal Portfolio homepage screenshot' },
     ],
     demoUrl: 'https://shawnryan.vercel.app/',
   },
@@ -104,14 +115,14 @@ export const certificates = [
     issuer: 'Saigon Business School',
     date: 'May 2026',
     description: 'International immersion focused on applied AI workflows, tech industry readiness, and cross-cultural collaboration.',
-    image: `${import.meta.env.BASE_URL}certificates/tech_ai_readiness_vietnam.png`,
+    image: `${import.meta.env.BASE_URL}certificates/tech_ai_readiness_vietnam.webp`,
   },
   {
     name: 'AI Experience',
     issuer: 'Global City, Vietnam',
     date: 'May 2026',
     description: 'Hands-on AI workshop exploring modern generative AI tools, prompt engineering, and practical problem-solving.',
-    image: `${import.meta.env.BASE_URL}certificates/ai_experience.png`,
+    image: `${import.meta.env.BASE_URL}certificates/ai_experience.webp`,
   },
   {
     name: 'CyberOps Associate',
@@ -119,7 +130,7 @@ export const certificates = [
     date: 'October 2024',
     description: 'Covers security monitoring, threat detection, incident response, and network intrusion analysis in a SOC environment.',
     url: 'https://www.credly.com/badges/1fbfcbe8-e2a3-4915-abfc-8d8ac664a48d/public_url',
-    image: `${import.meta.env.BASE_URL}certificates/CyberOpsAssoc.png`,
+    image: `${import.meta.env.BASE_URL}certificates/CyberOpsAssoc.webp`,
   },
   {
     name: 'CCNA: Switching, Routing, and Wireless Essentials',
@@ -127,7 +138,7 @@ export const certificates = [
     date: 'September 2024',
     description: 'Focuses on VLANs, inter-VLAN routing, spanning tree, DHCP, and configuring secure enterprise wireless networks.',
     url: 'https://www.credly.com/badges/1ac62d18-80ef-427d-957c-de5f5bf633af/public_url',
-    image: `${import.meta.env.BASE_URL}certificates/CCNASRWE__1_.png`,
+    image: `${import.meta.env.BASE_URL}certificates/CCNASRWE__1_.webp`,
   },
   {
     name: 'Introduction to Cybersecurity',
@@ -135,14 +146,14 @@ export const certificates = [
     date: 'August 2024',
     description: 'Introduces core cybersecurity principles, common attack vectors, data protection, and defending organizational networks.',
     url: 'https://www.credly.com/badges/7523b54e-3903-4ee2-8848-60b6e66a0c67/public_url',
-    image: `${import.meta.env.BASE_URL}certificates/I2CS__1_.png`,
+    image: `${import.meta.env.BASE_URL}certificates/I2CS__1_.webp`,
   },
   {
     name: 'Creative Web Design',
     issuer: 'Call Center Academy',
     date: 'December 2023',
     description: 'Covers responsive layout fundamentals, HTML5, CSS3, visual hierarchy, and user-centered web design practices.',
-    image: `${import.meta.env.BASE_URL}certificates/creative_web_design.png`,
+    image: `${import.meta.env.BASE_URL}certificates/creative_web_design.webp`,
   },
 ]
 
@@ -170,3 +181,13 @@ export const experiences = [
     ],
   },
 ]
+
+export const focusAreas = [
+  { title: 'Full-stack web and mobile', text: 'React, Next.js, TypeScript, and React Native apps built for real workflows.' },
+  { title: 'APIs and data modeling', text: 'Clean REST endpoints, authentication, and relational or cloud databases.' },
+  { title: 'AI-assisted workflows', text: 'Integrating modern AI tools to build smarter, faster user experiences.' },
+]
+
+export const languages = ['English', 'Filipino', 'Cebuano']
+
+export const supportAreas = ['Help desk', 'Microsoft 365', 'Hardware upgrades', 'LAN and cabling', 'Asset tracking', 'Azure basics']

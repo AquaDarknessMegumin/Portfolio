@@ -16,7 +16,15 @@ A Vite development server is **already running** on `$PORT` (default 8443). You 
 This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
 
 - `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work (starts as a minimal stub that can be replaced directly for self-contained prototypes)
+- `src/App.tsx` - Router, page shell and redirects from the old section pages
+- `src/resume.ts` - All personal content: projects, experience, education, certificates, skills
+- `src/pages/` - Home, project page, not found
+- `src/sections/` - The sections of the home page, in the order `Home.tsx` lists them
+- `src/components/` - Shared pieces: header, curtain between sections, page transition, buttons
+- `src/lib/palette.ts` and `gradient-field` in `src/index.css` - The grainy gradient behind every section
+- `src/leaves/` - The WebGL leaves. A section picks their behaviour with `data-leaves`
+- `src/lib/leaf.ts` - The one leaf outline that every mask, wipe and icon uses
+- `src/lib/motion.ts` - GSAP, smooth scrolling and the reduced-motion switch
 - `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
@@ -26,6 +34,8 @@ This is the canonical project structure. Start with task-relevant files below. O
 ## Dependencies
 
 - Runtime: React 19 and React DOM 19
+- Motion: GSAP (ScrollTrigger, SplitText) and Lenis
+- Fonts: Gloock and Instrument Sans, self-hosted through Fontsource
 - Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
 - Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
 - Formatting: oxfmt
