@@ -159,7 +159,10 @@ void main() {
 }`
 
 export function createLeafRenderer(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' })
+  const options: WebGLContextAttributes = { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' }
+  // Chrome refuses the first request when it would have to draw in software. The second takes what there is.
+  const fast = canvas.getContext('webgl2', { ...options, failIfMajorPerformanceCaveat: true }) as WebGL2RenderingContext | null
+  const gl = fast ?? canvas.getContext('webgl2', options) as WebGL2RenderingContext | null
   if (!gl) return null
 
   const build = (vertex: string, fragment: string) => {
@@ -250,6 +253,7 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
       gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * FLOATS), gl.DYNAMIC_DRAW)
       gl.drawElementsInstanced(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0, count)
     },
+    software: !fast,
     destroy: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
   }
 }

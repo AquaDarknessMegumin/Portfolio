@@ -136,6 +136,22 @@
 }
 
 /*
+ * The lighter version (see lib/lite.ts). Grain and layered gradients are what software drawing spends most of its time on,
+ * so fields stretch the small picture instead, and the one gradient that changes every frame becomes a flat colour.
+ */
+:root.lite {
+  --grain: none !important;
+
+  & .field::before {
+    background: var(--screen, none), var(--field);
+  }
+
+  & [data-turning] {
+    background-image: none;
+  }
+}
+
+/*
  * Three layers, shared by every section: colour (0), falling leaves (1), content (2).
  * A `field` paints its colour below the leaves and lifts its children above them.
  */

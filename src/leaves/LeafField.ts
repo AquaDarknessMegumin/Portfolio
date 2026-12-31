@@ -1,5 +1,6 @@
 import { createLeafRenderer, FLOATS } from './renderer'
 import type { LeafRenderer } from './renderer'
+import { goLite, isLite, onLite } from '../lib/lite'
 
 /** How the leaves behave while a section fills the screen. Set with data-leaves on the section. */
 type Zone = { falling: number; turn: [number, number]; edges: boolean; pile?: boolean }
@@ -79,6 +80,8 @@ export class LeafField {
   private dimmed = false
   private jumped = false
   private pageBottom = 0
+  /** Where the canvas sits on the page in the lighter version. */
+  private spot: 'top' | 'bottom' | 'away' | null = null
   private cleanup: (() => void)[] = []
 
   constructor(private host: HTMLElement, private still: boolean, private startDelay = 0) {
@@ -86,6 +89,7 @@ export class LeafField {
     host.append(this.canvas)
     this.renderer = createLeafRenderer(this.canvas)
     if (!this.renderer) return
+    if (this.renderer.software) goLite()
 
     const on = <K extends keyof WindowEventMap>(type: K, handler: (event: WindowEventMap[K]) => void) => {
       window.addEventListener(type, handler, { passive: true })
@@ -97,19 +101,26 @@ export class LeafField {
       this.resize()
       if (this.width !== width) this.grow()
       else if (this.height === height) return
-      if (still) this.renderStill()
+      if (this.spot) this.settle(true)
     })
     this.resize()
     this.grow()
 
-    if (still) {
-      on('scroll', () => this.renderStill())
-      const observer = new ResizeObserver(() => this.renderStill())
-      observer.observe(document.body)
-      this.cleanup.push(() => observer.disconnect())
-      this.renderStill()
+    if (still || isLite()) {
+      this.lighten()
       return
     }
+    this.cleanup.push(onLite(() => {
+      cancelAnimationFrame(this.frame)
+      // Leaves in the air can't stay there, so fade them out before the still ones appear.
+      this.canvas.style.transition = 'opacity 400ms'
+      this.canvas.style.opacity = '0'
+      const timer = setTimeout(() => {
+        this.lighten()
+        this.canvas.style.opacity = '1'
+      }, 420)
+      this.cleanup.push(() => clearTimeout(timer))
+    }))
     on('pointermove', event => {
       if (event.pointerType === 'touch') return
       if (this.pointer.x > -9000) {
@@ -183,6 +194,7 @@ export class LeafField {
     this.leaves = leaves.sort((a, b) => a.length - b.length)
     for (const leaf of this.leaves) if (leaf.home) this.placeAtHome(leaf)
     this.born = performance.now()
+    if (this.spot) this.settle(true)
   }
 
   private leaf(values: Partial<Leaf>): Leaf {
@@ -440,14 +452,48 @@ export class LeafField {
     }
   }
 
+  /** Reduced motion and the lighter version: still leaves on a canvas that scrolls with the page, so scrolling never redraws them. */
+  private lighten() {
+    this.canvas.style.position = 'absolute'
+    this.quality = Math.min(window.devicePixelRatio, 1.5)
+    this.resize()
+    this.settle(true)
+    const move = () => this.settle()
+    window.addEventListener('scroll', move, { passive: true })
+    // Sections change height as fonts and pictures arrive, and the pile lies on the last one.
+    const observer = new ResizeObserver(() => this.settle(this.spot === 'bottom'))
+    observer.observe(document.body)
+    this.cleanup.push(() => {
+      window.removeEventListener('scroll', move)
+      observer.disconnect()
+    })
+  }
+
+  /** Puts the canvas at the branch or at the pile, whichever is nearer, and draws it only when that changes. */
+  private settle(redraw = false) {
+    const { height } = this
+    // Not the document's height: that would include the canvas itself, and a shorter page could never shrink.
+    const page = document.getElementById('main')!.getBoundingClientRect().bottom + window.scrollY
+    const pile = !!document.querySelector('[data-leaves="ground"]')
+    const spot = this.hero && window.scrollY < height * 1.5 ? 'top' : pile && window.scrollY > page - height * 3.5 ? 'bottom' : 'away'
+    if (spot === this.spot && !redraw) return
+    this.spot = spot
+    const top = spot === 'bottom' ? Math.floor(page - height) : 0
+    this.canvas.style.top = `${top}px`
+    this.canvas.style.visibility = spot === 'away' ? 'hidden' : ''
+    if (spot === 'away') return
+    for (const leaf of this.leaves) if (!leaf.home && !leaf.rest) leaf.mode = 'parked'
+    this.renderStill(top, page)
+  }
+
   private render() {
     if (this.renderer) this.draw(this.renderer)
   }
 
-  /** Reduced motion: the canopy and the pile, without the fall. They only move with the page. */
-  private renderStill() {
-    this.scroll = window.scrollY
-    this.pageBottom = document.documentElement.scrollHeight - this.scroll
+  /** The canopy and the pile, without the fall, as they look from this scroll position. */
+  private renderStill(scroll: number, page: number) {
+    this.scroll = scroll
+    this.pageBottom = page - scroll
     for (const leaf of this.leaves) {
       if (leaf.home) {
         leaf.mode = 'canopy'
