@@ -1,7 +1,7 @@
 {
-  "description": "A full-screen portfolio landing page that showcases a creative professional’s work and services with a bold, immersive design.",
+  "description": "Shawn Ryan C. Nacario is a software engineer and aspiring AI engineer in Cebu, Philippines. See projects built with React, React Native, TypeScript and Supabase.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

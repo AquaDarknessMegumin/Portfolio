@@ -1,2 +1,6 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
-favicon.png -filter -diff -merge -text
+# Everything in public/ is served as is. Hosts such as Vercel do not fetch Git LFS files
+# unless told to, so these are stored as normal Git files.
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text
+*.webp -filter -diff -merge -text
+*.pdf -filter -diff -merge -text
