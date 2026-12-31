@@ -159,7 +159,7 @@ export default function Stack() {
 
       {(wide || !reducedMotion) && (
         <div ref={track} className={`relative ${reducedMotion ? 'h-screen' : wide ? 'h-[380vh]' : 'h-[230vh]'}`}>
-          <div className="gradient-field sticky top-0 h-screen overflow-hidden" style={gradient('var(--color-mist)')}>
+          <div className="screen-field sticky top-0 h-screen overflow-hidden" style={gradient('var(--color-mist)')}>
             <div ref={leaf} className="gradient-field absolute inset-0" />
             {wide && (
               <>

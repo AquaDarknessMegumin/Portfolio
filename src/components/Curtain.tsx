@@ -41,9 +41,9 @@ export default function Curtain({ from, to, fromText, toText, before, after, sid
 
   return (
     <div ref={wrapper} data-bg={from} data-fg={fromText} data-leaves="open" className="relative h-[270vh]" style={{ backgroundColor: from }}>
-      <div className="gradient-field sticky top-0 h-screen overflow-hidden" style={paint(from)}>
+      <div className="screen-field sticky top-0 h-screen overflow-hidden" style={paint(from)}>
         <p className={line} style={{ color: fromText }}><span className="max-w-[11ch]">{before}</span></p>
-        <div ref={leaf} className="gradient-field absolute inset-0" style={{ ...paint(to), color: toText, clipPath: 'polygon(0 0,0 0,0 0)' }}>
+        <div ref={leaf} className="screen-field absolute inset-0" style={{ ...paint(to), color: toText, clipPath: 'polygon(0 0,0 0,0 0)' }}>
           <p className={line}><span className="max-w-[11ch]">{after}</span></p>
         </div>
       </div>

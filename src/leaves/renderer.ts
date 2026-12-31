@@ -104,7 +104,11 @@ void main() {
   vec3 shade = c * vec3(0.42, 0.34, 0.42);
   c = mix(shade, c * 1.1, smoothstep(0.15, 0.85, light));
   c += pow(max(dot(n, normalize(vec3(-0.3, -0.45, 0.84))), 0.0), 26.0) * 0.12 * (1.0 - under);
-  colour = vec4(c, 1.0);
+  // Smooth the edge here. Multisampling the whole canvas looks the same, but slowed Firefox from about 160 to 120 frames a second on an integrated GPU.
+  // At the stalk and the very tip the leaf is only a pixel or two wide, so leave those solid.
+  float pixel = max(fwidth(vAcross), 0.0001);
+  float edge = mix(clamp((1.0 - abs(vAcross)) / pixel, 0.0, 1.0), 1.0, smoothstep(0.3, 0.8, pixel));
+  colour = vec4(c * edge, edge);
 }`
 
 // Shadows are the same leaves drawn flat: in one colour, with a soft edge. look.x is the strength.
@@ -149,7 +153,7 @@ void main() {
 }`
 
 export function createLeafRenderer(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' })
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' })
   if (!gl) return null
 
   const build = (vertex: string, fragment: string) => {
@@ -194,8 +198,8 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
     gl.vertexAttribDivisor(location, 1)
     offset += length
   }
-  // Where shadows overlap, the darker one wins, so they never pile up into blotches.
-  gl.blendEquation(gl.MAX)
+  gl.enable(gl.BLEND)
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
   const sizeUniform = gl.getUniformLocation(program, 'size')
   const timeUniform = gl.getUniformLocation(program, 'time')
@@ -224,7 +228,8 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
       if (shadowCount) {
         gl.useProgram(shadowProgram)
         gl.disable(gl.DEPTH_TEST)
-        gl.enable(gl.BLEND)
+        // Where shadows overlap, the darker one wins, so they never pile up into blotches.
+        gl.blendEquation(gl.MAX)
         gl.uniform1f(shadowTimeUniform, time)
         gl.bufferData(gl.ARRAY_BUFFER, shadows.subarray(0, shadowCount * FLOATS), gl.DYNAMIC_DRAW)
         gl.drawElementsInstanced(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0, shadowCount)
@@ -232,7 +237,8 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
       if (!count) return
       gl.useProgram(program)
       gl.enable(gl.DEPTH_TEST)
-      gl.disable(gl.BLEND)
+      // Leaves are drawn from back to front, so their soft edges blend with whatever is behind.
+      gl.blendEquation(gl.FUNC_ADD)
       gl.uniform1f(timeUniform, time)
       gl.uniform1f(countUniform, count)
       gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * FLOATS), gl.DYNAMIC_DRAW)

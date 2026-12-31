@@ -24,6 +24,8 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `src/lib/palette.ts` and `gradient-field` in `src/index.css` - The grainy gradient behind every section
 - `src/leaves/` - The WebGL leaves. A section picks their behaviour with `data-leaves`
 - `src/lib/leaf.ts` - The one leaf outline that every mask, wipe and icon uses
+- `src/lib/screens.ts` - Draws each gradient once as a picture, for full-screen sections that change every frame (`screen-field`)
+- `src/lib/warmup.ts` - Loads later pictures and prepares graphics effects in idle time, so sections don't pause on first view
 - `src/lib/motion.ts` - GSAP, smooth scrolling and the reduced-motion switch
 - `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`

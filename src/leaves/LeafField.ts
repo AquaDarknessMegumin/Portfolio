@@ -79,6 +79,7 @@ export class LeafField {
   private born = performance.now()
   private spawnWait = 0
   private shown = 1
+  private dimmed = false
   private jumped = false
   private pageBottom = 0
   private cleanup: (() => void)[] = []
@@ -262,6 +263,12 @@ export class LeafField {
     if (moved || this.stale-- <= 0) {
       this.readZone()
       this.stale = 20
+    }
+    // The first time the canvas is see-through, Firefox stops to build a graphics program. Do that now, by an amount you can't see,
+    // instead of when the first section without leaves scrolls in.
+    if (!this.dimmed && now - this.born > (this.startDelay + 1) * 1000) {
+      this.dimmed = true
+      this.shown = Math.min(this.shown, 0.97)
     }
     this.shown = damp(this.shown, this.zone === zones.none ? 0 : 1, 7, dt)
     if (this.zone === zones.none && this.shown < 0.02) {

@@ -38,7 +38,7 @@ function Scene({ project, index }: { project: Project; index: number }) {
   const path = `/projects/${project.slug}`
 
   return (
-    <article data-scene={index} className="gradient-field absolute inset-0 overflow-hidden" style={{ ...paint(project.color), color: project.ink }} aria-labelledby={`scene-${project.slug}`}>
+    <article data-scene={index} className="screen-field absolute inset-0 overflow-hidden" style={{ ...paint(project.color), color: project.ink }} aria-labelledby={`scene-${project.slug}`}>
       <h3 id={`scene-${project.slug}`} data-scene-title className={`display absolute whitespace-nowrap ${title}`}>{project.name}</h3>
       <div data-scene-figure className={`absolute perspective-distant ${figure}`}>
         <button type="button" tabIndex={-1} aria-hidden="true" data-tilt data-cursor onClick={event => go(path, { color: project.color, x: event.clientX, y: event.clientY })} className="block w-full cursor-pointer will-change-transform">

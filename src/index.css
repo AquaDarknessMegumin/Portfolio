@@ -123,6 +123,14 @@
   background-position: 0 0, 0 0, 0 -34vh, 0 -18vh;
 }
 
+/*
+ * The same gradient for a box the size of the screen, from a picture drawn once (see lib/screens.ts).
+ * For full-screen sections that change every frame.
+ */
+@utility screen-field {
+  background: var(--grain, none), var(--screen, none), var(--field);
+}
+
 @utility grain {
   background-image: var(--grain);
 }

@@ -52,12 +52,12 @@ export default function About() {
         <div className="justify-self-center lg:col-span-4 lg:mt-[16vh] lg:justify-self-end">
           <div data-portrait className="aspect-[0.7] w-[min(72vw,27vw+9rem)] bg-sun" style={{ clipPath: leafMask() }}>
             <img
-              src={`${import.meta.env.BASE_URL}shawn-portrait.webp`}
+              src={`${import.meta.env.BASE_URL}shawn-portrait-sun.webp`}
               alt={`Portrait of ${profile.name}`}
               width={494}
               height={558}
               loading="lazy"
-              className="size-full object-cover object-[50%_0%] mix-blend-multiply brightness-125 contrast-110 grayscale"
+              className="size-full object-cover object-[50%_0%]"
             />
           </div>
         </div>
