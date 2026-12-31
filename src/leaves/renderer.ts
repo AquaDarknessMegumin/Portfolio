@@ -107,7 +107,7 @@ void main() {
   colour = vec4(c, 1.0);
 }`
 
-// Shadows are the same leaves drawn flat: a little larger, in one colour, with a soft edge. look.x is the strength.
+// Shadows are the same leaves drawn flat: in one colour, with a soft edge. look.x is the strength.
 const shadowVertexSource = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 grid;

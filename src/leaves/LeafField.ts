@@ -48,7 +48,7 @@ type Leaf = {
 const SLOWEST = 0.7
 
 /** Shadow strength, size next to its leaf, and offset as a share of the screen. Hero.tsx draws the branch's shadow at the same offset. */
-const SHADOW = { strength: 0.3, scale: 1.12, wide: -0.17, narrow: -0.12, down: 0.24 }
+const SHADOW = { strength: 0.17, scale: 0.96, wide: -0.17, narrow: -0.12, down: 0.24 }
 
 const random = (from: number, to: number) => from + Math.random() * (to - from)
 const damp = (value: number, target: number, rate: number, dt: number) => value + (target - value) * (1 - Math.exp(-rate * dt))
@@ -150,7 +150,7 @@ export class LeafField {
           const rz = (fan - 0.5) * 4.7 + random(-0.12, 0.12)
           const length = unit * twig.size * (0.72 + layer * 0.14 + random(-0.05, 0.06))
           const late = Math.random()
-          const shaded = i % 2 === 0 && (twig === twigs[0] ? rz < 1.2 : rz > -0.7)
+          const shaded = twig === twigs[0] ? i % 3 === 1 && rz < 1.2 : i % 2 === 0 && rz > -0.7
           leaves.push(this.leaf({
             mode: 'canopy',
             length,

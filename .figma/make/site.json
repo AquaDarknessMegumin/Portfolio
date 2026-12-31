@@ -1,5 +1,8 @@
 {
   "description": "Shawn Ryan C. Nacario is a software engineer and aspiring AI engineer in Cebu, Philippines. See projects built with React, React Native, TypeScript and Supabase.",
+  "openGraph": {
+    "image": "https://shawnryan.vercel.app/link-preview.jpg"
+  },
   "robots": {
     "index": true
   },

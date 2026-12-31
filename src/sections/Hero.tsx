@@ -34,7 +34,7 @@ export default function Hero({ delay }: { delay: number }) {
     >
       <HeroScene />
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-bark)" strokeLinecap="round" className="absolute! inset-0 z-0! size-full">
-        <g data-shade stroke="rgb(150 52 40)" strokeOpacity="0.2">
+        <g data-shade stroke="rgb(150 52 40)" strokeOpacity="0.13">
           <path className="hidden wide:block" d="M104 27C88 25 63 31 51 39" strokeWidth="9" vectorEffect="non-scaling-stroke" />
           <path className="wide:hidden" d="M104 26C84 27 60 32 48 37" strokeWidth="6" vectorEffect="non-scaling-stroke" />
         </g>
