@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Arrow } from '../components/Icons'
 import { LeafLink, useGo } from '../components/Transition'
 import { between, fallingPose, leafClip } from '../lib/leaf'
-import { paint } from '../lib/palette'
+import { backing, paint } from '../lib/palette'
 import { finePointer, gsap, reducedMotion, useProgress } from '../lib/motion'
 import { projects } from '../resume'
 import type { Project } from '../resume'
@@ -141,12 +141,12 @@ export default function Work() {
   }, [])
 
   return (
-    <section ref={section} id="work" tabIndex={-1} aria-labelledby="work-title" data-leaves="none" data-bg={featured[0].color} data-fg={featured[0].ink} className="outline-none">
+    <section ref={section} id="work" tabIndex={-1} aria-labelledby="work-title" data-leaves="none" data-bg={featured[0].color} data-fg={featured[0].ink} className="-mt-px outline-none">
       <h2 id="work-title" className="sr-only">Featured projects</h2>
       {reducedMotion ? (
         <div>{featured.map((project, index) => <div key={project.slug} data-bg={project.color} data-fg={project.ink} className="relative h-svh min-h-[640px]"><Scene project={project} index={index} /></div>)}</div>
       ) : (
-        <div ref={track} className="relative" style={{ height: `${(1 + (featured.length - 1) * STEP) * 100}vh` }}>
+        <div ref={track} className="relative" style={{ height: `${(1 + (featured.length - 1) * STEP) * 100}vh`, background: backing(featured[0].color, featured[featured.length - 1].color) }}>
           <div className="sticky top-0 h-svh overflow-hidden" style={{ backgroundColor: featured[0].color }}>
             {featured.map((project, index) => <Scene key={project.slug} project={project} index={index} />)}
           </div>

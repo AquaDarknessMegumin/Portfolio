@@ -3,7 +3,7 @@ import SplitHeading from '../components/SplitHeading'
 import { LeafLink } from '../components/Transition'
 import { between, coverLength, easeInCubic, leafClip } from '../lib/leaf'
 import { gsap, reducedMotion, useProgress } from '../lib/motion'
-import { paint as gradient } from '../lib/palette'
+import { backing, paint as gradient } from '../lib/palette'
 import { projects, skills } from '../resume'
 import SkillLogo from '../SkillLogo'
 
@@ -134,7 +134,7 @@ export default function Stack() {
   }, [])
 
   return (
-    <section ref={wrapper} id="stack" tabIndex={-1} aria-labelledby="stack-title" data-leaves="none" data-bg="var(--color-mist)" data-fg="var(--color-canopy)" className="bg-mist text-canopy outline-none">
+    <section ref={wrapper} id="stack" tabIndex={-1} aria-labelledby="stack-title" data-leaves="none" data-bg="var(--color-mist)" data-fg="var(--color-canopy)" className="-mt-px bg-mist text-canopy outline-none">
       {!wide && (
         <div className="field" style={gradient('var(--color-mist)')}>
         <div className="gutter pt-[12vh]">
@@ -158,7 +158,7 @@ export default function Stack() {
       )}
 
       {(wide || !reducedMotion) && (
-        <div ref={track} className={`relative ${reducedMotion ? 'h-screen' : wide ? 'h-[380vh]' : 'h-[230vh]'}`}>
+        <div ref={track} className={`relative ${reducedMotion ? 'h-screen' : wide ? 'h-[380vh]' : 'h-[230vh]'}`} style={reducedMotion ? undefined : { background: backing('var(--color-mist)', 'var(--color-bark)') }}>
           <div className="screen-field sticky top-0 h-screen overflow-hidden" style={gradient('var(--color-mist)')}>
             <div ref={leaf} className="gradient-field absolute inset-0" />
             {wide && (
@@ -232,7 +232,6 @@ export default function Stack() {
               </>
             )}
           </div>
-          {!reducedMotion && <div className="absolute inset-x-0 -bottom-px h-px bg-bark" />}
         </div>
       )}
     </section>

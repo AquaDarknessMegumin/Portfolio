@@ -37,6 +37,7 @@ uniform float count;
 out vec3 vNormal;
 out vec2 vLeaf;
 out float vAcross;
+out float vWidth;
 flat out vec2 vLook;
 
 ${shape}
@@ -52,6 +53,7 @@ void main() {
   gl_Position = vec4(screen / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), depth, 1.0);
   vLeaf = vec2(p.x, mix(-0.14, 1.0, grid.y));
   vAcross = grid.x;
+  vWidth = abs(grid.x) > 0.0 ? abs(p.x / grid.x) : halfWidth(vLeaf.y);
   vLook = vec2(look.x, look.z);
 }`
 
@@ -60,6 +62,7 @@ precision highp float;
 in vec3 vNormal;
 in vec2 vLeaf;
 in float vAcross;
+in float vWidth;
 flat in vec2 vLook;
 out vec4 colour;
 
@@ -87,7 +90,7 @@ void main() {
   float wave = along * 10.0;
   float line = abs(fract(wave) - 0.5);
   float soft = fwidth(wave) * 0.9;
-  float side = smoothstep(0.055 * (1.1 - abs(vAcross)) + soft, 0.0, line) * smoothstep(0.04, 0.12, vLeaf.y) * smoothstep(0.98, 0.7, abs(vAcross));
+  float side = smoothstep(0.055 * (1.1 - abs(vAcross)) + soft, 0.0, line) * smoothstep(0.04, 0.12, vLeaf.y) * smoothstep(0.96, 0.88, vLeaf.y) * smoothstep(0.98, 0.7, abs(vAcross));
   float ribSoft = fwidth(vLeaf.x);
   float rib = smoothstep(0.009 * (1.25 - vLeaf.y) + ribSoft, 0.001, abs(vLeaf.x));
   float vein = max(side * 0.55, rib * 0.9);
@@ -105,13 +108,15 @@ void main() {
   c = mix(shade, c * 1.1, smoothstep(0.15, 0.85, light));
   c += pow(max(dot(n, normalize(vec3(-0.3, -0.45, 0.84))), 0.0), 26.0) * 0.12 * (1.0 - under);
   // Smooth the edge here. Multisampling the whole canvas looks the same, but slowed Firefox from about 160 to 120 frames a second on an integrated GPU.
-  // At the stalk and the very tip the leaf is only a pixel or two wide, so leave those solid.
-  float pixel = max(fwidth(vAcross), 0.0001);
-  float edge = mix(clamp((1.0 - abs(vAcross)) / pixel, 0.0, 1.0), 1.0, smoothstep(0.3, 0.8, pixel));
+  // Where the leaf is thinner than a pixel, leave it solid.
+  float pixel = max(fwidth(vLeaf.x), 0.00001);
+  float edge = mix(1.0, clamp((vWidth - abs(vLeaf.x)) / pixel, 0.0, 1.0), smoothstep(0.5, 1.5, vWidth / pixel));
   colour = vec4(c * edge, edge);
 }`
 
 // Shadows are the same leaves drawn flat: in one colour, with a soft edge. look.x is the strength.
+// Each leaf hides the shadows behind it, right up to its faded edge. That leaves a light line around every leaf,
+// so you can count them, and overlaps never get darker.
 const shadowVertexSource = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 grid;
@@ -122,6 +127,7 @@ layout(location=4) in vec3 r2;
 layout(location=5) in vec4 look;
 uniform vec2 size;
 uniform float time;
+uniform float count;
 out vec2 vLeaf;
 // Half the leaf's width here, and how much its slant narrows the soft edge. Worked out per vertex to keep each pixel cheap.
 out vec2 vEdge;
@@ -132,10 +138,10 @@ void main() {
   float v = mix(-0.2, 1.06, grid.y);
   float w = halfWidth(min(v, 1.0));
   float slope = (halfWidth(min(v + 0.02, 1.0)) - halfWidth(min(v, 1.0) - 0.02)) / 0.04;
-  p.xy = vec2(grid.x * (w + 0.06), v - 0.5);
+  p.xy = vec2(grid.x * (w + 0.02), v - 0.5);
   vEdge = vec2(w, 1.0 / sqrt(1.0 + slope * slope));
   vec2 screen = place.xy + (mat3(r0, r1, r2) * p * place.z).xy;
-  gl_Position = vec4(screen / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+  gl_Position = vec4(screen / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.999 - 0.04 * place.w / count, 1.0);
   vLeaf = vec2(p.x, v);
   vStrength = look.x;
 }`
@@ -198,7 +204,7 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
     gl.vertexAttribDivisor(location, 1)
     offset += length
   }
-  gl.enable(gl.BLEND)
+  gl.enable(gl.DEPTH_TEST)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
   const sizeUniform = gl.getUniformLocation(program, 'size')
@@ -206,6 +212,7 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
   const shadowSizeUniform = gl.getUniformLocation(shadowProgram, 'size')
   const shadowTimeUniform = gl.getUniformLocation(shadowProgram, 'time')
   const countUniform = gl.getUniformLocation(program, 'count')
+  const shadowCountUniform = gl.getUniformLocation(shadowProgram, 'count')
   let empty = false
 
   return {
@@ -227,18 +234,17 @@ export function createLeafRenderer(canvas: HTMLCanvasElement) {
       empty = !count && !shadowCount
       if (shadowCount) {
         gl.useProgram(shadowProgram)
-        gl.disable(gl.DEPTH_TEST)
-        // Where shadows overlap, the darker one wins, so they never pile up into blotches.
-        gl.blendEquation(gl.MAX)
+        // Shadows lie behind every leaf: their depths start where the leaves' end.
+        gl.disable(gl.BLEND)
         gl.uniform1f(shadowTimeUniform, time)
+        gl.uniform1f(shadowCountUniform, shadowCount)
         gl.bufferData(gl.ARRAY_BUFFER, shadows.subarray(0, shadowCount * FLOATS), gl.DYNAMIC_DRAW)
         gl.drawElementsInstanced(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0, shadowCount)
       }
       if (!count) return
       gl.useProgram(program)
-      gl.enable(gl.DEPTH_TEST)
       // Leaves are drawn from back to front, so their soft edges blend with whatever is behind.
-      gl.blendEquation(gl.FUNC_ADD)
+      gl.enable(gl.BLEND)
       gl.uniform1f(timeUniform, time)
       gl.uniform1f(countUniform, count)
       gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, count * FLOATS), gl.DYNAMIC_DRAW)

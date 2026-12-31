@@ -141,11 +141,13 @@
  */
 @utility field {
   position: relative;
+  background-color: var(--field);
 
   &::before {
     content: '';
     position: absolute;
-    inset: 0 0 -1px;
+    /* A pixel over each neighbour: with display scaling, sections that only touch can show a thin line of the page between them. */
+    inset: -1px 0;
     z-index: 0;
     @apply gradient-field;
   }

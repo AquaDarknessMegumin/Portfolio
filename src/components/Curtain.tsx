@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { between, fallingPose, leafClip } from '../lib/leaf'
 import { reducedMotion, useProgress } from '../lib/motion'
-import { paint } from '../lib/palette'
+import { backing, paint } from '../lib/palette'
 
 type CurtainProps = {
   from: string
@@ -40,14 +40,13 @@ export default function Curtain({ from, to, fromText, toText, before, after, sid
   }
 
   return (
-    <div ref={wrapper} data-bg={from} data-fg={fromText} data-leaves="open" className="relative h-[270vh]" style={{ backgroundColor: from }}>
+    <div ref={wrapper} data-bg={from} data-fg={fromText} data-leaves="open" className="relative -mt-px h-[270vh]" style={{ background: backing(from, to) }}>
       <div className="screen-field sticky top-0 h-screen overflow-hidden" style={paint(from)}>
         <p className={line} style={{ color: fromText }}><span className="max-w-[11ch]">{before}</span></p>
         <div ref={leaf} className="screen-field absolute inset-0" style={{ ...paint(to), color: toText, clipPath: 'polygon(0 0,0 0,0 0)' }}>
           <p className={line}><span className="max-w-[11ch]">{after}</span></p>
         </div>
       </div>
-      <div className="absolute inset-x-0 -bottom-px h-px" style={{ backgroundColor: to }} />
     </div>
   )
 }

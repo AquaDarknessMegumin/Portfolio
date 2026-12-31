@@ -35,9 +35,6 @@ type Leaf = {
   turn: number
   curl: number
   seed: number
-  /** How much of a shadow it casts in the hero, 0 to 1. */
-  cast: number
-  shaded: boolean
   /** Where it grows on the branch, and how far the page scrolls before it lets go. */
   home?: { x: number; y: number; rx: number; ry: number; rz: number; release: number; turn: number; grow: number }
   /** Where it lies in the pile: offset from the page bottom, and its resting angles. */
@@ -48,7 +45,7 @@ type Leaf = {
 const SLOWEST = 0.7
 
 /** Shadow strength, size next to its leaf, and offset as a share of the screen. Hero.tsx draws the branch's shadow at the same offset. */
-const SHADOW = { strength: 0.17, scale: 0.96, wide: -0.17, narrow: -0.12, down: 0.24 }
+const SHADOW = { strength: 0.17, scale: 1, wide: -0.17, narrow: -0.12, down: 0.24 }
 
 const random = (from: number, to: number) => from + Math.random() * (to - from)
 const damp = (value: number, target: number, rate: number, dt: number) => value + (target - value) * (1 - Math.exp(-rate * dt))
@@ -151,15 +148,11 @@ export class LeafField {
           const rz = (fan - 0.5) * 4.7 + random(-0.12, 0.12)
           const length = unit * twig.size * (0.72 + layer * 0.14 + random(-0.05, 0.06))
           const late = Math.random()
-          const shaded = twig === twigs[0] ? i % 3 === 1 && rz < 1.2 : i % 2 === 0 && rz > -0.7
           leaves.push(this.leaf({
             mode: 'canopy',
             length,
             scale: 0,
             depth: 0.8 + layer * 0.15,
-            // Only leaves that don't crowd each other, so the shadow on the branch keeps clear leaf shapes. The others gain theirs as they fall.
-            cast: shaded ? 1 : 0,
-            shaded,
             home: {
               x: twig.x * w,
               y: twig.y * h,
@@ -196,7 +189,7 @@ export class LeafField {
     return {
       mode: 'parked', x: 0, y: -999, length: 200, scale: 1, depth: random(0.55, 1.1),
       rx: 0, ry: 0, rz: 0, spin: random(-0.7, 0.7), vx: 0, vy: 0, phase: random(0, 6.28), pace: random(0.85, 1.25),
-      turn: 0.6, curl: random(-0.9, 1.1), seed: Math.random(), cast: 1, shaded: true, ...values,
+      turn: 0.6, curl: random(-0.9, 1.1), seed: Math.random(), ...values,
     }
   }
 
@@ -312,7 +305,6 @@ export class LeafField {
 
     for (const leaf of this.leaves) {
       const { home, rest } = leaf
-      leaf.cast = damp(leaf.cast, leaf.shaded || leaf.mode === 'fall' ? 1 : 0, 2.5, dt)
       const dx = leaf.x - pointer.x
       const dy = leaf.y - pointer.y
       const reach = 210
@@ -497,17 +489,17 @@ export class LeafField {
       }
       const flutter = leaf.mode === 'pile' ? 0 : leaf.mode === 'canopy' ? 0.35 : 1
       // Rz * Rx * Ry, column by column.
-      if (strength && leaf.cast > 0.02 && !leaf.rest) {
+      if (strength && !leaf.rest) {
         // Grow from the twig on the branch, and from the leaf itself once it has let go.
         const onBranch = leaf.home && leaf.mode === 'canopy'
         const fromX = onBranch ? leaf.home!.x + (x - leaf.home!.x) * SHADOW.scale : x
         const fromY = onBranch ? leaf.home!.y - this.scroll + (y - leaf.home!.y + this.scroll) * SHADOW.scale : y
         this.shadows.set([
-          fromX + across, fromY + down, length * SHADOW.scale, 0,
+          fromX + across, fromY + down, length * SHADOW.scale, shadowCount,
           cz * cy - sz * sx * sy, sz * cy + cz * sx * sy, -cx * sy,
           -sz * cx, cz * cx, sx,
           cz * sy + sz * sx * cy, sz * sy - cz * sx * cy, cx * cy,
-          strength * leaf.cast, leaf.curl, leaf.seed, flutter,
+          strength, leaf.curl, leaf.seed, flutter,
         ], shadowCount * FLOATS)
         shadowCount++
       }
