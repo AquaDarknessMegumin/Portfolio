@@ -18,7 +18,7 @@ const compositions: Record<string, { figure: string; title: string; text: string
     title: 'left-[4vw] bottom-[40%] text-[19vw] wide:bottom-[5vh] wide:left-[3vw] wide:text-[min(18.5vw,40vh)] max-sm:bottom-[45%] short:top-[12%] short:bottom-auto short:left-[4.6vw] short:right-auto short:text-[min(9vw,21vh)]',
     text: 'left-[5vw] right-[5vw] bottom-[6%] wide:top-[19%] wide:bottom-auto wide:left-[3.4vw] wide:right-auto wide:w-[27vw] max-sm:top-[56.5%] max-sm:bottom-auto short:top-[36%] short:bottom-auto short:left-[5vw] short:right-auto short:w-[42vw]',
   },
-  'g-fitness': {
+  'lightwork': {
     figure: 'top-[11%] left-1/2 w-[min(38vw,17vh)] -translate-x-1/2 wide:top-[10%] wide:left-[82%] wide:w-[min(26vw,37vh)] wide:-rotate-6 max-sm:top-[8%] max-sm:w-[min(34vw,14.5vh)] short:top-[7%] short:left-[74%] short:w-[37vh]',
     title: 'left-[4vw] bottom-[39%] text-[18vw] wide:bottom-auto wide:top-[24%] wide:left-[2.6vw] wide:text-[min(15.8vw,40vh)] max-sm:bottom-[45%] short:top-[12%] short:bottom-auto short:left-[4.6vw] short:right-auto short:text-[min(9vw,21vh)]',
     text: 'left-[5vw] right-[5vw] bottom-[6%] wide:bottom-[8%] wide:left-[3.4vw] wide:right-auto wide:w-[33vw] max-sm:top-[56.5%] max-sm:bottom-auto short:top-[36%] short:bottom-auto short:left-[5vw] short:right-auto short:w-[42vw]',
@@ -33,7 +33,7 @@ const compositions: Record<string, { figure: string; title: string; text: string
 function Scene({ project, index }: { project: Project; index: number }) {
   const { figure, title, text } = compositions[project.slug]
   const image = project.screenshots![0]
-  const phone = project.slug === 'g-fitness'
+  const phone = project.slug === 'lightwork'
   const go = useGo()
   const path = `/projects/${project.slug}`
 

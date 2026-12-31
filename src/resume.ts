@@ -46,8 +46,8 @@ export const projects: Project[] = [
     demoUrl: 'https://g-events-phi.vercel.app/login?next=%2Fdashboard',
   },
   {
-    slug: 'g-fitness',
-    name: 'G-Fitness',
+    slug: 'lightwork',
+    name: 'Lightwork',
     featured: true,
     category: 'Gym & Fitness Mobile App',
     stack: 'React Native, Expo, TypeScript, Supabase',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
       'Built weekly charts for duration, volume, and calories, and integrated Supabase and AsyncStorage for sessions, profiles, and workout history.',
     ],
     screenshots: [
-      { src: `${import.meta.env.BASE_URL}g-fitness-android.webp`, alt: 'G-Fitness Android fitness tracking app interface' },
+      { src: `${import.meta.env.BASE_URL}lightwork-android.webp`, alt: 'Lightwork Android fitness tracking app interface' },
     ],
     repositoryUrl: 'https://github.com/AquaDarknessMegumin/Gym-Mobile-App',
   },

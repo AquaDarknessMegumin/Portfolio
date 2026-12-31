@@ -13,7 +13,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   const page = useRef<HTMLElement>(null)
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const image = project.screenshots![0]
-  const phone = project.slug === 'g-fitness'
+  const phone = project.slug === 'lightwork'
 
   useMotion(page, () => {
     const figure = page.current!.querySelector<HTMLElement>('[data-figure]')!
