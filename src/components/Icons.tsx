@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { leafPath } from '../lib/leaf'
 
 export function Arrow({ direction = 'out', className = 'size-[1.1em]' }: { direction?: 'out' | 'down' | 'right'; className?: string }) {
@@ -16,10 +17,11 @@ const veins = [0.24, 0.36, 0.48, 0.6, 0.72].map(v => {
   return `M29 ${y}Q${29 + reach * 0.6} ${y + 3} ${29 + reach} ${y + 11}M29 ${y}Q${29 - reach * 0.6} ${y + 3} ${29 - reach} ${y + 11}`
 }).join('')
 
-export function LeafIcon({ className = '', veinColor = 'var(--color-sky)' }: { className?: string; veinColor?: string }) {
+/** `bare` leaves out the leaf itself and draws only the veins and stem. */
+export function LeafIcon({ className = '', style, bare = false, veinColor = 'var(--color-sky)' }: { className?: string; style?: CSSProperties; bare?: boolean; veinColor?: string }) {
   return (
-    <svg aria-hidden="true" className={className} viewBox="0 -10 58 110" fill="none">
-      <path d={leafPath} fill="currentColor" />
+    <svg aria-hidden="true" className={className} style={style} viewBox="0 -10 58 110" fill="none">
+      {!bare && <path d={leafPath} fill="currentColor" />}
       <path data-vein d="M29 -9V92" stroke={veinColor} strokeWidth="1.8" pathLength={1} />
       <path data-vein d={veins} stroke={veinColor} strokeWidth="1.1" pathLength={1} />
       <path d="M29 -9V4" stroke="currentColor" strokeWidth="2" />

@@ -10,7 +10,7 @@ export function halfWidth(v: number) {
 
 const STEPS = 48
 /** Widest part of the leaf, used as its centre of gravity. */
-const CENTRE = 0.62
+export const CENTRE = 0.62
 
 /** Unit outline: tip down, centred on the widest point, length 1. */
 const outline: [number, number][] = []
