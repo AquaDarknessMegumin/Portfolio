@@ -32,6 +32,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
 - `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
+- `vite.seo.ts` - Build step for search engines: a page file per project with its own title and description, JSON-LD, and `sitemap.xml`
 - `.mise.toml` - Toolchain versions for Node.js and pnpm
 
 ## Dependencies

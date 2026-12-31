@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
+import { searchEngines } from './vite.seo'
 
 // The .figma folder only exists in Figma Make and may be missing from a Git checkout, so a deploy must not depend on it.
 const siteFile = path.resolve(import.meta.dirname, '.figma/make/site.json')
@@ -24,6 +25,7 @@ export default defineConfig(({ mode }) => {
 react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      searchEngines(siteConfiguration.description ?? ''),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
