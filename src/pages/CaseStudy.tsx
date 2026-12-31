@@ -52,7 +52,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         <LeafLink to="/#work" color="var(--color-flame)" className="vein-link font-semibold">All work</LeafLink>
         <div className={phone ? 'grid items-end gap-x-10 gap-y-10 md:grid-cols-[1fr_auto]' : ''}>
           <div>
-            <SplitHeading as="h1" className={`mt-[4vh] -ml-[0.03em] ${phone ? 'text-[clamp(4rem,15vw,19rem)]' : project.name.length > 9 ? 'text-[clamp(3.2rem,14.6vw,20rem)]' : 'whitespace-nowrap text-[clamp(4rem,19.6vw,27rem)]'}`}>{project.name}</SplitHeading>
+            <SplitHeading as="h1" className={`mt-[4vh] -ml-[0.03em] ${phone ? 'whitespace-nowrap text-[clamp(4rem,13vw,19rem)]' : project.name.length > 9 ? 'text-[clamp(3.2rem,14.6vw,20rem)]' : 'whitespace-nowrap text-[clamp(4rem,19.6vw,27rem)]'}`}>{project.name}</SplitHeading>
             <div className="mt-[4vh] grid gap-x-10 gap-y-6 lg:grid-cols-12">
               <p className={`text-[clamp(1.3rem,2.1vw,2.1rem)] leading-snug font-medium ${phone ? 'lg:col-span-11' : 'lg:col-span-7'}`} data-lines>{project.highlight}</p>
               <div className={`flex flex-wrap items-start gap-3 ${phone ? 'lg:col-span-11' : 'lg:col-span-4 lg:col-start-9'}`} style={{ '--button': project.ink, '--button-text': project.color, '--button-hover': 'var(--color-bark)', '--button-hover-text': 'var(--color-sky)' } as React.CSSProperties}>
